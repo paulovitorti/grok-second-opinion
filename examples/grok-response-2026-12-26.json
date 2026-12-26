@@ -1,0 +1,14 @@
+{
+  "verdict": "defects_found",
+  "defects": [
+    {
+      "severity": "high",
+      "file": "stats.py",
+      "line": 3,
+      "failing_input": "average([])",
+      "problem": "Removing the empty-list guard causes ZeroDivisionError because len(values) is 0 and the code does sum(values) / len(values).",
+      "suggested_fix": "Restore the early return (or raise a clear ValueError) for the empty case, e.g. if not values: return 0  (or raise ValueError(\"empty sequence\")) before the division."
+    }
+  ],
+  "hardest_input_checked": "average([1, 2, 3])"
+}

@@ -1,0 +1,16 @@
+# Example only: adversarial Grok review on every pull request.
+# Add XAI_API_KEY under Settings > Secrets and variables > Actions.
+name: grok-second-opinion
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: pip install git+https://github.com/paulovitorti/grok-second-opinion
+      - run: git diff origin/${{ github.base_ref }}...HEAD | grok-second-opinion
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}

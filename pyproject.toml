@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-second-opinion"
+version = "0.1.0"
+description = "Adversarial second review of a git diff, by Grok (xAI). No dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "morelock" }]
+requires-python = ">=3.10"
+keywords = ["grok", "xai", "code-review", "git", "diff"]
+
+[project.scripts]
+grok-second-opinion = "grok_second_opinion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
